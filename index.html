@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老年人抑郁风险预测</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Development and Validation of a Machine Learning Model for Predicting Depression Risk in Rural Chinese Older Adults: Evidence from the CHARLS Cohort</h1>
+        <p class="description">
+            本项目基于 CHARLS 队列数据，使用一个简单的加权模型来估算中国农村老年人的抑郁风险。
+            <br>
+            请在下方输入9项指标，模型将估算风险概率。
+        </p>
+
+        <form id="prediction-form">
+            <div class="form-grid">
+                
+                <div class="form-group">
+                    <label for="Gender">性别 (Gender)</label>
+                    <select id="Gender" name="Gender">
+                        <option value="0">男 (Male)</option>
+                        <option value="1">女 (Female)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Episodic memory">情景记忆 (Episodic memory)</label>
+                    <input type="number" id="Episodic memory" name="Episodic memory" placeholder="输入分数 (假设 0-10)" min="0" max="10" value="5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Pain">是否有疼痛 (Pain)</label>
+                    <select id="Pain" name="Pain">
+                        <option value="0">否 (No)</option>
+                        <option value="1">是 (Yes)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Age">年龄 (Age)</label>
+                    <input type="number" id="Age" name="Age" placeholder="例如: 65 (假设 60-90)" min="60" value="65" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Marital status">婚姻状况 (Marital status)</label>
+                    <select id="Marital status" name="Marital status">
+                        <option value="1">在婚 (Married)</option>
+                        <option value="0">非在婚 (Single/Widowed/Divorced)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Exercise">是否锻炼 (Exercise)</label>
+                    <select id="Exercise" name="Exercise">
+                        <option value="0">否 (No)</option>
+                        <option value="1">是 (Yes)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Chronic">是否有慢性病 (Chronic)</label>
+                    <select id="Chronic" name="Chronic">
+                        <option value="0">否 (No)</option>
+                        <option value="1">是 (Yes)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Disabilities">是否有残疾 (Disabilities)</label>
+                    <select id="Disabilities" name="Disabilities">
+                        <option value="0">否 (No)</option>
+                        <option value="1">是 (Yes)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Delayed memory">延迟记忆 (Delayed memory)</label>
+                    <input type="number" id="Delayed memory" name="Delayed memory" placeholder="输入分数 (假设 0-10)" min="0" max="10" value="5" required>
+                </div>
+
+            </div>
+
+            <button type="submit">估算风险概率</button>
+        </form>
+
+        <div id="result-container" class="hidden">
+            <h2>估算结果</h2>
+            <div id="probability-display">
+                <p>抑郁风险概率 (估算值):</p>
+                <span id="probability-value">0%</span>
+            </div>
+            <div id="advice-section">
+                <h3>给您的一些建议：</h3>
+                <ul id="advice-list">
+                    </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
